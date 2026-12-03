@@ -1,3 +1,9 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,12 +12,83 @@
 
 .game-board {
     width: 100%;
-    height: 500px;
+    height: 100vh;
     border-bottom: 15px solid green;
-    margin: 0 auto;
+    margin: 0;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(#87ceeb, #E0f6ff);
+    background: linear-gradient(#87CEEB, #E0F6FF);
+}
+
+/* Start screen overlay */
+.start-screen {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.96);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    font-family: Arial, sans-serif;
+    z-index: 200;
+    overflow: auto;
+}
+
+/* Game title */
+.start-screen h1 {
+    font-size: 42px;
+    color: #ff4444;
+    margin-bottom: 10px;
+}
+
+/* Game subtitle */
+.start-screen h3 {
+    color: gold;
+    margin-bottom: 20px;
+}
+
+/* Instructions container */
+.instructions {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.instructions h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.instructions p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* Start button */
+#start-btn {
+    padding: 12px 30px;
+    background: #28a745;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#start-btn:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+/* Pause animations before the game starts */
+.game-board:not(.started) .pipe,
+.game-board:not(.started) .coin,
+.game-board:not(.started) .clouds {
+    animation-play-state: paused;
 }
 
 .pipe {
@@ -35,6 +112,87 @@
     position: absolute;
     width: 550px;
     animation: clouds-animation 10s infinite linear;
+}
+
+/* Main menu button */
+#menu-btn {
+    padding: 12px 25px;
+    font-size: 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.2s;
+}
+
+/* Main menu button hover effect */
+#menu-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Game over screen */
+.game-over {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    color: white;
+    z-index: 100;
+}
+
+/* Game over heading */
+.game-over h1 {
+    font-size: 48px;
+    color: #ff4444;
+    margin-bottom: 15px;
+}
+
+/* Final score text */
+.game-over p {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Restart button */
+#restart-btn {
+    padding: 12px 25px;
+    font-size: 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Restart button hover effect */
+#restart-btn:hover {
+    background-color: #218838;
+}
+
+/* Collectable coin */
+.coin {
+    position: absolute;
+    width: 60px;
+    bottom: 180px;
+    animation: coin-animation 3s infinite linear;
+}
+
+/* Move the coin across the game board */
+@keyframes coin-animation {
+    from {
+        right: -60px;
+    }
+
+    to {
+        right: 100%;
+    }
 }
 
 @keyframes pipe-animation {
@@ -79,4 +237,14 @@
     to {
         right: 100%;
     }
+}
+
+.score {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    z-index: 10;
 }
