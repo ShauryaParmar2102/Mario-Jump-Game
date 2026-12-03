@@ -14,6 +14,18 @@ let coinCollected = false;
 
 const scoreDisplay = document.querySelector('.score');
 
+// High-score display elements
+const highScoreDisplay = document.querySelector('.high-score');
+const finalHighScore = document.getElementById('final-high-score');
+const menuHighScore = document.getElementById('menu-high-score');
+
+// Load the saved high score or start at zero
+let highScore = Number(localStorage.getItem('marioHighScore')) || 0;
+
+// Display the saved high score
+highScoreDisplay.textContent = `🏆 High Score: ${highScore}`;
+menuHighScore.textContent = `🏆 High Score: ${highScore}`;
+
 // Game over screen elements
 const gameOverScreen = document.getElementById('game-over');
 const finalScore = document.getElementById('final-score');
@@ -28,13 +40,43 @@ const gameBoard = document.querySelector('.game-board');
 // Track whether the game has started
 let gameStarted = false;
 
+// Pause menu elements
+const pauseBtn = document.getElementById('pause-btn');
+const pauseMenu = document.getElementById('pause-menu');
+const resumeBtn = document.getElementById('resume-btn');
+const pauseRestartBtn = document.getElementById('pause-restart-btn');
+const pauseMenuBtn = document.getElementById('pause-menu-btn');
+
+// Track whether the game is paused
+let isPaused = false;
+
 let score = 0;
 let pipePassed = false;
 
-const jump = () => {
+// Update and save the high score
+const updateHighScore = () => {
+    if (score > highScore) {
+        highScore = score;
 
-    // Prevent jumping before the game starts
-    if (!gameStarted) return;
+        // Save the new high score
+        localStorage.setItem('marioHighScore', highScore);
+
+        // Update the high-score displays
+        highScoreDisplay.textContent = `🏆 High Score: ${highScore}`;
+        menuHighScore.textContent = `🏆 High Score: ${highScore}`;
+    }
+};
+
+const jump = (event) => {
+
+    // Only allow jumping when the Spacebar is pressed
+    if (!gameStarted || isPaused || event.code !== 'Space') return;
+
+    // Prevent the Spacebar from scrolling the page
+    event.preventDefault();
+
+    // Prevent repeated jumps while Mario is airborne
+    if (mario.classList.contains('jump') || event.repeat) return;
 
     mario.classList.add('jump');
 
@@ -42,15 +84,15 @@ const jump = () => {
     jumpSound.currentTime = 0;
     jumpSound.play();
 
-    setTimeout(() => {
-        mario.classList.remove('jump');
-    }, 500);
+    mario.addEventListener('animationend', () => {
+    mario.classList.remove('jump');
+    }, { once: true });
 }
 
 const loop = setInterval(() => {
 
 // Do not run game logic until the game starts
-if (!gameStarted) return;
+if (!gameStarted || isPaused) return;
     
     const pipePosition = pipe.offsetLeft;
     const marioPosition = +window.getComputedStyle(mario).bottom.replace('px', '');
@@ -58,6 +100,9 @@ if (!gameStarted) return;
     // Increase score when Mario clears the pipe
     if (pipePosition <= 0 && !pipePassed) {
         score += 2; //points when jumping over pipe
+
+        // Check for a new high score
+        updateHighScore();
 
         // Play scoring sound
         scoreSound.currentTime = 0;
@@ -86,6 +131,10 @@ if (!gameStarted) return;
     ) {
         // Award five bonus points
         score += 5;
+
+        // Check for a new high score
+        updateHighScore();
+
         scoreDisplay.textContent = `Score: ${score}`;
 
         // Play collection sound
@@ -130,11 +179,20 @@ if (!gameStarted) return;
         // Stop the game loop and collision detection
         clearInterval(loop);
 
+        // Mark the game as no longer active
+        gameStarted = false;
+
+        // Hide the pause button after game over
+        pauseBtn.hidden = true;
+
         // Disable jumping after game over
         document.removeEventListener('keydown', jump);
 
         // Display the player's final score
         finalScore.textContent = `Final Score: ${score}`;
+
+        // Display the saved high score
+        finalHighScore.textContent = `🏆 High Score: ${highScore}`;
 
         // Show the game over screen
         gameOverScreen.style.display = 'flex';
@@ -174,6 +232,8 @@ startBtn.addEventListener('click', () => {
     // Enable gameplay
     gameStarted = true;
 
+    pauseBtn.hidden = false;
+
     // Resume game animations
     gameBoard.classList.add('started');
 
@@ -193,3 +253,53 @@ if (sessionStorage.getItem('restartGame') === 'true') {
     sessionStorage.removeItem('restartGame');
     startBtn.click();
 }
+
+// Pause the game
+const pauseGame = () => {
+    if (!gameStarted || isPaused) return;
+
+    isPaused = true;
+    gameBoard.classList.add('paused');
+    pauseMenu.style.display = 'flex';
+};
+
+// Resume the game
+const resumeGame = () => {
+    isPaused = false;
+    gameBoard.classList.remove('paused');
+    pauseMenu.style.display = 'none';
+    resumeBtn.blur();
+};
+
+// Pause and resume buttons
+pauseBtn.addEventListener('click', pauseGame);
+resumeBtn.addEventListener('click', resumeGame);
+
+// Restart from the pause menu
+pauseRestartBtn.addEventListener('click', () => {
+    sessionStorage.setItem('restartGame', 'true');
+    window.location.reload();
+});
+
+// Return to the main menu
+pauseMenuBtn.addEventListener('click', () => {
+    sessionStorage.removeItem('restartGame');
+    window.location.reload();
+});
+
+// Press Escape or P to pause or resume the game
+document.addEventListener('keydown', (event) => {
+    if (
+        (event.key === 'Escape' || event.key.toLowerCase() === 'p') &&
+        gameStarted &&
+        !event.repeat
+    ) {
+        if (isPaused) {
+            // Resume the game
+            resumeGame();
+        } else {
+            // Pause the game
+            pauseGame();
+        }
+    }
+});
