@@ -19,7 +19,7 @@ This project was developed by following a tutorial and extending it with additio
 
 ## 🕹️ How to Play
 
-- ⌨️ Press **SPACEBAR** to jump.
+- ⌨️ Press **W** to jump.
 - 🟢 Jump over approaching pipes to earn 2 points.
 - 🪙 Collect gold coins to earn 5 bonus points.
 - 💥 Avoid colliding with pipes.
@@ -79,12 +79,6 @@ Mario-Jump/
 
 ## 🚀 Future Improvements
 
-- [ ] High-score system using localStorage
-- [ ] Restart button
-- [ ] Start menu
-- [ ] Game-over overlay
-- [ ] Increasing game difficulty
-- [ ] Collectable coins
 - [ ] Additional enemies such as Goombas
 - [ ] Mushroom power-ups
 - [ ] Mobile touch controls
