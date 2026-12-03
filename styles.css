@@ -424,3 +424,74 @@ body {
     font-size: 24px;
     font-weight: bold;
 }
+
+/* Retro arcade typography */
+.start-screen,
+.game-over,
+.pause-menu,
+.settings-menu,
+.score,
+.high-score {
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* Retro menu headings */
+.start-screen h1,
+.game-over h1,
+.pause-menu h1,
+.settings-menu h1 {
+    font-size: 32px;
+    text-shadow: 4px 4px #000;
+}
+
+/* Instructions */
+.instructions h2 {
+    font-size: 18px;
+}
+
+.instructions p {
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* Retro menu buttons */
+.game-board button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    border: 3px solid white;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 #000;
+    transition: transform 0.15s;
+}
+
+/* Retro button hover animation */
+.game-board button:hover {
+    transform: translateY(-3px);
+}
+
+/* Button press animation */
+.game-board button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* Equal-width main menu buttons */
+#start-btn,
+#settings-btn {
+    width: 250px;
+    padding: 18px;
+}
+
+/* Retro score displays */
+.score,
+.high-score,
+#menu-high-score,
+#final-score,
+#final-high-score {
+    font-size: 16px;
+}
+
+/* Maintain crisp pixel-art sprites */
+.game-board img {
+    image-rendering: pixelated;
+}
