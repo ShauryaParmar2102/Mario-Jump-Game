@@ -86,7 +86,20 @@ Mario-Jump/
 │   ├── score.mp3
 │   └── game-over.mp3
 └── README.md
+
 ```
+
+## 📷 Screenshots
+
+Main Menu:
+<img width="1917" height="871" alt="image" src="https://github.com/user-attachments/assets/c8c5030b-e843-48dc-a89d-8a1d5d58f0fe" />
+
+Gameplay:
+<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/15cd7ede-a898-42d5-a4ee-147edec903e4" />
+
+Game Over:
+<img width="1917" height="872" alt="image" src="https://github.com/user-attachments/assets/06d4a9d2-52b3-4314-b7e8-9715b18d8b42" />
+
 
 ## ⚙️ Running the Game
 
