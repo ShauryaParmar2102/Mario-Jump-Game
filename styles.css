@@ -495,3 +495,22 @@ body {
 .game-board img {
     image-rendering: pixelated;
 }
+
+/* Reset high score button */
+#reset-score-btn {
+    padding: 12px 25px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    background: #dc3545;
+    color: white;
+    border: 3px solid white;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 4px 4px 0 #000;
+    transition: 0.15s;
+}
+
+#reset-score-btn:hover {
+    background: #b91c1c;
+    transform: translateY(-3px);
+}

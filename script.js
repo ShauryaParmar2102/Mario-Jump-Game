@@ -57,6 +57,9 @@ const pauseSettingsBtn = document.getElementById('pause-settings-btn');
 const settingsBackBtn = document.getElementById('settings-back-btn');
 const resetSettingsBtn = document.getElementById('reset-settings-btn');
 
+// Reset high score button
+const resetScoreBtn = document.getElementById('reset-score-btn');
+
 const soundToggle = document.getElementById('sound-toggle');
 const volumeSlider = document.getElementById('volume-slider');
 const volumeValue = document.getElementById('volume-value');
@@ -427,3 +430,25 @@ resetSettingsBtn.addEventListener('click', () => {
 
 // Apply saved settings when the game loads
 applySettings();
+
+// Reset the saved high score
+resetScoreBtn.addEventListener('click', () => {
+
+    // Ask the player to confirm the reset
+    const confirmed = confirm(
+        'Are you sure you want to reset your high score?'
+    );
+
+    if (!confirmed) return;
+
+    // Reset the high score
+    highScore = 0;
+
+    // Remove the saved high score from localStorage
+    localStorage.removeItem('marioHighScore');
+
+    // Update all high-score displays
+    highScoreDisplay.textContent = '🏆 High Score: 0';
+    menuHighScore.textContent = '🏆 High Score: 0';
+    finalHighScore.textContent = '🏆 High Score: 0';
+});
