@@ -19,13 +19,49 @@ This project was developed by following a tutorial and extending it with additio
 
 ## 🕹️ How to Play
 
-- ⌨️ Press **W** to jump.
+### 🎮 Gameplay
+- ⌨️ Press **W** to jump (default jump key).
 - 🟢 Jump over approaching pipes to earn 2 points.
 - 🪙 Collect gold coins to earn 5 bonus points.
-- 💥 Avoid colliding with pipes.
-- ⏸️ Press **P** or **ESC** to pause and resume the game.
-- 🏆 Try to achieve the highest score possible.
-- 🔄 Click **Restart Game** to start a new game.
+- 💥 Avoid colliding with pipes, as this will end the game.
+- ⏱️ Time your jumps carefully to avoid obstacles and collect coins.
+- 🏆 Try to beat your personal high score.
+
+### ⌨️ Keyboard Controls
+
+| Key | Action |
+| --- | --- |
+| W | Jump (Default) |
+| P | Pause / Resume |
+| ESC | Pause / Resume |
+
+The jump key can be customised in the Settings menu.
+
+### ⏸️ Pause Menu
+- ▶️ Click **Resume Game** to continue playing.
+- ⚙️ Click **Settings** to customise your preferences.
+- 🔄 Click **Restart Game** to begin a new game.
+- 🏠 Click **Main Menu** to return to the main menu.
+
+### ⚙️ Settings
+- 🔊 Enable or disable sound effects.
+- 🎚️ Adjust the sound volume from 0% to 100%.
+- ⌨️ Choose between W, Spacebar and Up Arrow as your jump key.
+- 💾 Settings are automatically saved using localStorage.
+- 🔄 Click **Reset to Defaults** to restore the original settings.
+- ⬅️ Click **Back** to return to the previous menu.
+
+### 🏆 Scoring System
+- 🟢 Successfully jumping over a pipe: **+2 points**.
+- 🪙 Collecting a gold coin: **+5 points**.
+- 🥇 Beat your previous high score to establish a new personal record.
+- 💾 Your highest score is automatically saved in your browser.
+- 📈 Your high score remains saved after restarting or refreshing the game.
+
+### 💀 Game Over
+- Your game ends when Mario collides with a pipe.
+- Your final score and personal high score are displayed.
+- 🔄 Click **Restart Game** to try again.
 - 🏠 Click **Main Menu** to return to the instructions screen.
 
 ## 🛠️ Technologies Used
