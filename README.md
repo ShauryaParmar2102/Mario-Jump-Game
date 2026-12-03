@@ -72,6 +72,9 @@ Throughout this project, I learned and practised:
 - Testing gameplay mechanics and user interactions.
 - Version control using Git and GitHub.
 - Extending an existing project with custom features.
+- Removing stored data using localStorage.removeItem().
+- Implementing confirmation dialogs for destructive actions.
+- Synchronising data across multiple user interface elements.
 
 ## 📂 Project Structure
 
