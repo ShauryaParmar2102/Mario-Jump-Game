@@ -319,6 +319,85 @@ body {
     animation-play-state: paused;
 }
 
+/* Settings menu overlay */
+.settings-menu {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #0f172a;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+    z-index: 300;
+    overflow: auto;
+}
+
+/* Settings heading */
+.settings-menu h1 {
+    font-size: 42px;
+    color: gold;
+    margin-bottom: 20px;
+}
+
+/* Individual settings */
+.settings-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 90%;
+    max-width: 450px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+/* Volume slider */
+#volume-slider {
+    cursor: pointer;
+    accent-color: #28a745;
+}
+
+/* Sound toggle */
+#sound-toggle {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+/* Jump key selection */
+#jump-key {
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Settings buttons */
+#settings-btn,
+#pause-settings-btn,
+#reset-settings-btn,
+#settings-back-btn {
+    padding: 12px 25px;
+    font-size: 20px;
+    color: white;
+    background: #475569;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Button hover effect */
+#settings-btn:hover,
+#pause-settings-btn:hover,
+#reset-settings-btn:hover,
+#settings-back-btn:hover {
+    background: #64748b;
+}
+
 /* High-score display during gameplay */
 .high-score {
     position: absolute;

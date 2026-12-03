@@ -29,16 +29,20 @@
 
         <!-- Pause menu -->
         <div class="pause-menu" id="pause-menu">
+
             <h1>GAME PAUSED</h1>
             <p>Resume whenever you're ready!</p>
 
             <button id="resume-btn">▶ Resume Game</button>
+            <button id="pause-settings-btn">⚙️ Settings</button>
             <button id="pause-restart-btn">↻ Restart Game</button>
             <button id="pause-menu-btn">⌂ Main Menu</button>
+
         </div>
 
         <!-- Game over screen -->
         <div class="game-over" id="game-over">
+
             <h1>Game Over!</h1>
 
             <p id="final-score">Final Score: 0</p>
@@ -46,6 +50,7 @@
 
             <button id="restart-btn">Restart Game</button>
             <button id="menu-btn">Main Menu</button>
+
         </div>
 
         <!-- Main menu and instructions -->
@@ -56,21 +61,67 @@
 
             <!-- Gameplay instructions -->
             <div class="instructions">
+
                 <h2>📖 How to Play</h2>
 
-                <p>⌨️ Press SPACEBAR to jump.</p>
+                <p>⌨️ Press your selected jump key to jump (Default: W).</p>
                 <p>🟢 Jump over pipes to earn 2 points.</p>
                 <p>🪙 Collect coins to earn 5 points.</p>
                 <p>💥 Avoid colliding with pipes.</p>
                 <p>⏸️ Press P or ESC to pause and resume.</p>
+                <p>⚙️ Customise your controls in Settings.</p>
                 <p>🏆 Try to beat your highest score!</p>
+
             </div>
 
             <!-- Saved high score -->
             <p id="menu-high-score">🏆 High Score: 0</p>
 
-            <!-- Start game button -->
+            <!-- Main menu buttons -->
             <button id="start-btn">▶ Start Game</button>
+            <button id="settings-btn">⚙️ Settings</button>
+
+        </div>
+
+        <!-- Settings menu -->
+        <div class="settings-menu" id="settings-menu">
+
+            <h1>⚙️ SETTINGS</h1>
+
+            <!-- Sound effects toggle -->
+            <div class="settings-option">
+                <label for="sound-toggle">Sound Effects</label>
+                <input type="checkbox" id="sound-toggle" checked>
+            </div>
+
+            <!-- Volume control -->
+            <div class="settings-option">
+
+                <label for="volume-slider">Volume</label>
+
+                <input type="range" id="volume-slider"
+                       min="0" max="100" value="100">
+
+                <span id="volume-value">100%</span>
+
+            </div>
+
+            <!-- Custom jump key -->
+            <div class="settings-option">
+
+                <label for="jump-key">Jump Key</label>
+
+                <select id="jump-key">
+                    <option value="KeyW">W</option>
+                    <option value="Space">Spacebar</option>
+                    <option value="ArrowUp">Up Arrow</option>
+                </select>
+
+            </div>
+
+            <!-- Settings navigation -->
+            <button id="reset-settings-btn">Reset to Defaults</button>
+            <button id="settings-back-btn">Back</button>
 
         </div>
 

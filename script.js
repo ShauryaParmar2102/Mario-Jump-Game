@@ -50,6 +50,35 @@ const pauseMenuBtn = document.getElementById('pause-menu-btn');
 // Track whether the game is paused
 let isPaused = false;
 
+// Settings menu elements
+const settingsMenu = document.getElementById('settings-menu');
+const settingsBtn = document.getElementById('settings-btn');
+const pauseSettingsBtn = document.getElementById('pause-settings-btn');
+const settingsBackBtn = document.getElementById('settings-back-btn');
+const resetSettingsBtn = document.getElementById('reset-settings-btn');
+
+const soundToggle = document.getElementById('sound-toggle');
+const volumeSlider = document.getElementById('volume-slider');
+const volumeValue = document.getElementById('volume-value');
+const jumpKeySelect = document.getElementById('jump-key');
+
+// Track which menu opened the settings
+let previousMenu = null;
+let settingsOpen = false;
+
+// Default game settings
+const defaultSettings = {
+    soundEnabled: true,
+    volume: 100,
+    jumpKey: 'KeyW'
+};
+
+// Load saved settings
+let settings = {
+    ...defaultSettings,
+    ...JSON.parse(localStorage.getItem('marioSettings') || '{}')
+};
+
 let score = 0;
 let pipePassed = false;
 
@@ -69,8 +98,13 @@ const updateHighScore = () => {
 
 const jump = (event) => {
 
-    // Only allow jumping when the W key is pressed
-    if (!gameStarted || isPaused || event.code !== 'KeyW') return;
+    // Only jump when the selected jump key is pressed
+        if (
+            !gameStarted ||
+            isPaused ||
+            settingsOpen ||
+            event.code !== settings.jumpKey
+        ) return;
 
     // Prevent the Spacebar from scrolling the page
     event.preventDefault();
@@ -292,6 +326,7 @@ document.addEventListener('keydown', (event) => {
     if (
         (event.key === 'Escape' || event.key.toLowerCase() === 'p') &&
         gameStarted &&
+        !settingsOpen &&
         !event.repeat
     ) {
         if (isPaused) {
@@ -303,3 +338,92 @@ document.addEventListener('keydown', (event) => {
         }
     }
 });
+
+// Save settings to localStorage
+const saveSettings = () => {
+    localStorage.setItem('marioSettings', JSON.stringify(settings));
+};
+
+// Apply the current settings
+const applySettings = () => {
+
+    // Update sound effect settings
+    const sounds = [jumpSound, scoreSound, gameOverSound];
+
+    sounds.forEach(sound => {
+        sound.volume = settings.volume / 100;
+        sound.muted = !settings.soundEnabled;
+    });
+
+    // Update settings controls
+    soundToggle.checked = settings.soundEnabled;
+    volumeSlider.value = settings.volume;
+    volumeValue.textContent = `${settings.volume}%`;
+    jumpKeySelect.value = settings.jumpKey;
+
+    // Disable volume control when sounds are muted
+    volumeSlider.disabled = !settings.soundEnabled;
+};
+
+// Open settings from the main menu
+settingsBtn.addEventListener('click', () => {
+    previousMenu = startScreen;
+    startScreen.style.display = 'none';
+
+    settingsOpen = true;
+    settingsMenu.style.display = 'flex';
+});
+
+// Open settings from the pause menu
+pauseSettingsBtn.addEventListener('click', () => {
+    previousMenu = pauseMenu;
+    pauseMenu.style.display = 'none';
+
+    settingsOpen = true;
+    settingsMenu.style.display = 'flex';
+});
+
+// Return to the previous menu
+settingsBackBtn.addEventListener('click', () => {
+    settingsMenu.style.display = 'none';
+    settingsOpen = false;
+
+    if (previousMenu) {
+        previousMenu.style.display = 'flex';
+    }
+});
+
+// Enable or disable sound effects
+soundToggle.addEventListener('change', () => {
+    settings.soundEnabled = soundToggle.checked;
+
+    applySettings();
+    saveSettings();
+});
+
+// Change the sound volume
+volumeSlider.addEventListener('input', () => {
+    settings.volume = Number(volumeSlider.value);
+
+    applySettings();
+    saveSettings();
+});
+
+// Change the jump key
+jumpKeySelect.addEventListener('change', () => {
+    settings.jumpKey = jumpKeySelect.value;
+
+    applySettings();
+    saveSettings();
+});
+
+// Restore the default settings
+resetSettingsBtn.addEventListener('click', () => {
+    settings = { ...defaultSettings };
+
+    applySettings();
+    saveSettings();
+});
+
+// Apply saved settings when the game loads
+applySettings();
