@@ -89,4 +89,9 @@ Mario-Jump/
 - [ ] Pause and resume functionality
 - [ ] Sound and mute controls
 
+## 👨‍💻 Author
+
+Made by **Shaurya Parmar**
+
+
 
