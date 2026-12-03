@@ -40,6 +40,8 @@ This project was developed by following a tutorial and extending it with additio
 
 ## 📚 Skills Learned and Practised
 
+## 📚 Skills Learned and Practised
+
 Throughout this project, I learned and practised:
 
 - DOM manipulation using JavaScript.
@@ -49,11 +51,24 @@ Throughout this project, I learned and practised:
 - Game loops using `setInterval()`.
 - Timing functions using `setTimeout()`.
 - Managing CSS classes dynamically.
-- Implementing a scoring system.
+- Implementing scoring and coin collection systems.
 - Integrating animated GIF sprites.
 - Playing audio using the JavaScript Audio API.
+- Game state management (start, pause, resume and game over).
+- Implementing main menus and settings screens.
+- Saving high scores and player preferences using `localStorage`.
+- Using `sessionStorage` to manage game restarts.
+- Working with JavaScript objects and spread operators.
+- JSON serialisation and parsing.
+- Implementing customisable keyboard controls.
+- Managing audio volume and mute settings.
+- Handling HTML form inputs, sliders and dropdown menus.
+- Using CSS animation events.
+- Integrating external fonts using Google Fonts.
+- Designing retro-style user interfaces.
 - Debugging and troubleshooting.
 - Testing gameplay mechanics.
+- Version control using Git and GitHub.
 - Extending an existing project with custom features.
 
 ## 📂 Project Structure
