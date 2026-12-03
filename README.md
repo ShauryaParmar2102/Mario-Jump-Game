@@ -19,11 +19,14 @@ This project was developed by following a tutorial and extending it with additio
 
 ## 🕹️ How to Play
 
-- Press any key on your keyboard to jump.
-- Jump over approaching pipes to earn points.
-- Avoid colliding with obstacles.
-- Try to achieve the highest score possible.
-- Refresh the page to restart the game.
+- ⌨️ Press **SPACEBAR** to jump.
+- 🟢 Jump over approaching pipes to earn 2 points.
+- 🪙 Collect gold coins to earn 5 bonus points.
+- 💥 Avoid colliding with pipes.
+- ⏸️ Press **P** or **ESC** to pause and resume the game.
+- 🏆 Try to achieve the highest score possible.
+- 🔄 Click **Restart Game** to start a new game.
+- 🏠 Click **Main Menu** to return to the instructions screen.
 
 ## 🛠️ Technologies Used
 
