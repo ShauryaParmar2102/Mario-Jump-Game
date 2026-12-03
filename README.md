@@ -100,6 +100,10 @@ Mario-Jump/
 ### Game Over:
 <img width="1917" height="872" alt="image" src="https://github.com/user-attachments/assets/06d4a9d2-52b3-4314-b7e8-9715b18d8b42" />
 
+### Settings: 
+<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/8917f314-aec6-4f44-aaf8-4d449915d395" />
+
+
 
 ## ⚙️ Running the Game
 
