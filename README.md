@@ -40,8 +40,6 @@ This project was developed by following a tutorial and extending it with additio
 
 ## 📚 Skills Learned and Practised
 
-## 📚 Skills Learned and Practised
-
 Throughout this project, I learned and practised:
 
 - DOM manipulation using JavaScript.
