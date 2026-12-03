@@ -69,8 +69,8 @@ const updateHighScore = () => {
 
 const jump = (event) => {
 
-    // Only allow jumping when the Spacebar is pressed
-    if (!gameStarted || isPaused || event.code !== 'Space') return;
+    // Only allow jumping when the W key is pressed
+    if (!gameStarted || isPaused || event.code !== 'KeyW') return;
 
     // Prevent the Spacebar from scrolling the page
     event.preventDefault();
